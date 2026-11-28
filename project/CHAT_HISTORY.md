@@ -1,6 +1,6 @@
 # StudyFlow (TR103) — Project Chat History & Complete Handover
 
-> **Date Updated:** November 16, 2026  
+> **Date Updated:** November 20, 2026  
 > **Repository:** `https://github.com/ay-mehta/TR103`  
 > **Project Name:** Student Task & Study Planner (StudyFlow)  
 > **Course / Purpose:** TR103 College Summer Training Project  
@@ -27,6 +27,8 @@ The **StudyFlow** full-stack MERN application is **100% complete, fully deployed
   - Interactive task board: CRUD operations, priority tags, category filters, and completion toggles.
   - Forgot password / reset password workflow with real-time email dispatch and verified token verification.
   - **Account Deletion:** Direct credential-verified account deletion (username/email + password confirmation, cascading deletion of user profile and all study tasks in MongoDB Atlas, with zero email dependencies).
+  - **Academic Alignment & Accreditation:** Fully mapped against United Nations Sustainable Development Goals (SDG 4, SDG 3, SDG 9, SDG 8), NBA Program Outcomes (PO1 to PO11), and Program Specific Outcomes (PSO1, PSO2) for evaluation and report documentation.
+  - **Official Project Pitch:** Standalone 2-line standard summary prepared for defense and portfolio presentation.
 
 ---
 
@@ -178,6 +180,79 @@ c:\Users\hp\repos\TR103\
     - Each provider is protected with isolated `try...catch` so an error in one provider automatically triggers fallback to the next.
     - Resend Free Tier Sandbox Note: Emails to `mehtaayush141106@gmail.com` deliver directly to Gmail inbox; for arbitrary test addresses, `Signup.jsx` displays the direct activation link fallback so testing is never blocked.
 
+### 8. Multi-Tier Email Pipeline Architecture & Cloud Sandbox Resiliency
+- **Problem & Root Cause Analysis:**
+  - **Cloud Platform Port Restrictions:** Render's free tier completely drops outbound TCP connections on SMTP ports 25, 465, and 587 to prevent spam, causing traditional Nodemailer/Gmail SMTP connections to time out after 120 seconds.
+  - **Resend Free-Tier Sandbox Policy:** Resend operates over standard HTTPS port 443 (which is never blocked by cloud firewalls). However, on unverified free-tier domains (`onboarding@resend.dev`), Resend strictly restricts outbound delivery to the registered account owner's email (`mehtaayush141106@gmail.com`). Attempts to deliver to other arbitrary test addresses (e.g., `swamphollowhillfield@gmail.com`) return HTTP `403 Forbidden`.
+- **Engineering Solutions Implemented:**
+  1. **Unified Priority-Based Delivery Pipeline (`backend/utils/emailService.js`):**
+     - **Tier 1 (Resend HTTPS API):** Dispatched via Port 443 with sub-second latency and zero corporate paperwork requirements.
+     - **Tier 2 (Google Apps Script Webhook):** Dispatched via HTTPS webhook supporting dual `POST` and `GET` query-string fallback with explicit browser `User-Agent` headers.
+     - **Tier 3 (Brevo HTTPS API):** REST endpoint fallback over port 443.
+     - **Tier 4 (Nodemailer SMTP):** Local development fallback when running on machines with open SMTP ports.
+  2. **Automated On-Screen Activation & Reset Fallbacks (`Signup.jsx` & `ForgotPassword.jsx`):**
+     - When registering or requesting a password reset, if the target email is a sandbox-restricted address, the frontend dynamically exposes a direct action button:
+       - **Signup:** Displays an on-screen **"Set Password & Activate Account"** button linking directly to `/verify-email?token=...`.
+       - **Forgot Password:** Displays an on-screen **"Click Here to Reset Password"** testing box.
+     - This guarantees that grading, evaluator testing, and multi-user demonstrations are 100% unblocked regardless of email provider restrictions.
+  3. **Diagnostic Test Endpoint (`GET /api/debug-mail` in `server.js`):**
+     - Accepts `?to=<email>` to test the full live email dispatch pipeline on Render and returns detailed JSON diagnostics (HTTP 200 confirmed live for `mehtaayush141106@gmail.com`).
+
+---
+
+### 9. Academic Alignment & Accreditation Matrix (SDGs, POs, PSOs)
+
+StudyFlow was designed, architected, and validated in direct alignment with international sustainable development goals and engineering program accreditation outcomes:
+
+#### 1. United Nations Sustainable Development Goals (SDGs)
+| SDG # | Goal Name | Impact Level | Project Implementation Justification |
+|---|---|---|---|
+| **SDG 4** | **Quality Education** | **High (Direct)** | StudyFlow serves as an academic productivity and time management platform. By enabling students to structure coursework, prioritize assignments, and track revision milestones, it fosters better learning retention, reduces academic attrition, and democratizes effective study habits. |
+| **SDG 3** | **Good Health and Well-Being** | **High (Direct)** | Academic disorganization and impending deadlines are primary contributors to student anxiety, stress, and sleep deprivation. StudyFlow mitigates burnout through systematic task decomposition, visual progress tracking, and proactive deadline reminders. |
+| **SDG 9** | **Industry, Innovation and Infrastructure** | **Medium** | Built on modern, cloud-native infrastructure (MongoDB Atlas serverless cluster, containerized Render backend, global edge Netlify CDN, and HTTPS transactional email pipelines), reflecting industry-standard digital development practices. |
+| **SDG 8** | **Decent Work and Economic Growth** | **Medium** | Cultivates vital workplace competencies (self-regulation, punctual delivery, sprint-style task tracking, and priority triage) that prepare graduates for productive professional careers. |
+
+#### 2. Program Outcomes (POs 1–11) Mapping
+| Program Outcome (PO) | Project Implementation & Evidence |
+|---|---|
+| **PO1: Engineering Knowledge** | Applied core computer science and engineering principles: Full-stack MERN architecture, RESTful API design, relational data referencing in NoSQL (Mongoose schemas), stateless JWT authentication, and bcrypt password hashing algorithms. |
+| **PO2: Problem Analysis** | Systematically identified and analyzed the operational constraints of student task management and cloud infrastructure bottlenecks (e.g., diagnosing Render's outbound SMTP socket drop and Resend's free-tier sandbox boundaries). |
+| **PO3: Design/Development of Solutions** | Designed and engineered end-to-end user journeys: 3-step email-activated registration, single-page application dashboard with category filtering, modal-based CRUD operations, and secure cascade-deleting account removal. |
+| **PO4: Conduct Investigations of Complex Problems** | Conducted structured root-cause debugging on cloud deployment issues: resolving Vite SPA routing 404s via `_redirects`, troubleshooting Netlify secret scanner exit code 2, and implementing multi-tiered fallback pipelines for email dispatch. |
+| **PO5: Modern Tool Usage** | Selected and utilized modern industry-standard developer tools: React 18, Vite, Tailwind CSS, Lucide icons, Express.js, MongoDB Atlas, Git/GitHub, Netlify edge hosting, Render cloud services, and Resend HTTPS REST APIs. |
+| **PO6: The Engineer and The World** | Evaluated the socio-educational impact of digital productivity tools on student wellness, academic equity, and digital accessibility across desktop and mobile devices. |
+| **PO7: Ethics** | Adhered to software engineering ethics and user privacy standards: strictly hashed passwords with bcrypt (no plaintext storage), zero credential exposure in Git repositories, and honoring GDPR-style "Right to be Forgotten" via complete cascade account deletion. |
+| **PO8: Individual and Collaborative Teamwork** | Maintained structured Git branch management (`main` and `development`), clean commit message conventions, and modular separation of frontend and backend subsystems. |
+| **PO9: Communication** | Engineered clear user-facing UX feedback mechanisms (error banners, visual state transitions, confirmation dialogs) and produced comprehensive technical documentation, API runbooks, and handover logs. |
+| **PO10: Project Management and Finance** | Executed project delivery within a zero-cost cloud architecture by strategically leveraging free tiers of MongoDB Atlas, Render, Netlify, and Resend without compromising system availability or security. |
+| **PO11: Life-Long Learning** | Demonstrated adaptability and rapid acquisition of new knowledge by learning and integrating modern cloud APIs, modern React paradigms (hooks, context API), and cloud infrastructure deployment standards. |
+
+#### 3. Program Specific Outcomes (PSOs) Mapping
+| Program Specific Outcome (PSO) | Project Implementation & Evidence |
+|---|---|
+| **PSO1: Practical CS Software Development** | Applied full-stack computer science principles to build a production-grade software solution solving real-world student organization challenges, featuring persistent data storage, responsive UI, and secure API contracts. |
+| **PSO2: Emerging Trends & Contemporary Tech** | Demonstrated mastery of contemporary web technologies including React 18, Vite build tooling, Tailwind CSS utility architecture, cloud NoSQL databases, and serverless HTTPS API communication protocols. |
+
+---
+
+### 10. Official Project Description (Academic & Portfolio Standard)
+
+For project evaluation, viva defense, portfolio showcases, and academic report submissions, the standardized 2-line description is:
+
+> **StudyFlow** is a full-stack MERN web application engineered to streamline student productivity through organized task scheduling, milestone tracking, and priority management.  
+> It features secure JWT-based authentication, real-time deadline monitoring, and progress analytics to help learners stay organized and reduce academic stress.
+
+---
+
+### 11. Git Version History & Branch Synchronization
+
+Both the `main` and `development` branches are synchronized with GitHub (`https://github.com/ay-mehta/TR103`):
+- `184fb2b` — Support dual POST and GET fallback for Google Apps Script email webhook
+- `e5d46d0` — Fix email verification pipeline with Resend priority, robust fallbacks, and diagnostic test endpoint
+- `5bf9781` — Implement email-first registration flow requiring email link activation before setting password
+- `48015fd` — Implement direct account deletion with credential confirmation without email dependency
+- `6551b25` — Add secure account and profile deletion feature with email verification and credential confirmation
+
 ---
 
 ## 🔑 Crucial Credentials & Secrets Reference
@@ -237,6 +312,8 @@ Current status:
 2. Database is live on MongoDB Atlas
 3. Frontend is live on Netlify
 4. Email verification & password reset are operational via Resend HTTPS API
+5. Account deletion with cascade task cleanup is operational without email dependency
+6. Full mapping to SDGs, POs (1-11), and PSOs (1-2) is complete and documented
 
 Please read CHAT_HISTORY.md and let me know how we can proceed with project review, report preparation, or presentation slides.
 ```
