@@ -1,0 +1,23 @@
+\babel@toc {british}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces StudyFlow three-tier cloud architecture: Netlify (frontend CDN), Render (Express backend), MongoDB Atlas (cloud database), and Resend (email API).}}{14}{figure.caption.4}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces High-level StudyFlow application flowchart: user journey from registration through task management to account deletion.}}{15}{figure.caption.5}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Level-1 Data Flow Diagram showing data exchange between the user, backend processes, MongoDB Atlas collections, and external email providers.}}{16}{figure.caption.6}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Four-tier transactional email delivery pipeline (\texttt {sendMailPipeline}) with isolated error fallback and on-screen evaluator resiliency.}}{17}{figure.caption.7}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Entity-Relationship diagram for StudyFlow showing the \textit {User} and \textit {Task} collections and their one-to-many relationship.}}{18}{figure.caption.8}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces StudyFlow four-week incremental project schedule represented as a 20-day Gantt chart.}}{22}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces StudyFlow login screen (\texttt {/}): email and password fields with password visibility toggle, forgot-password link, and signup navigation.}}{26}{figure.caption.13}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Email-first signup screen (\texttt {/signup}): collects only full name and email address; the user sets a password after clicking the verification link.}}{26}{figure.caption.14}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Password reset screen (\texttt {/reset-password}): allows users arriving via a verified reset token link to enter and confirm a new password.}}{27}{figure.caption.15}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces StudyFlow main dashboard (\texttt {/dashboard}): statistics summary cards, completion progress bar, sidebar category filters, search box, and task list.}}{27}{figure.caption.16}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Profile management page (\texttt {/profile}): account information, in-session password change form, sign-out control, and Danger Zone account deletion.}}{28}{figure.caption.17}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Live Render backend status page (\texttt {GET /}): confirms Express API availability and MongoDB Atlas connectivity, linking to \texttt {/api/health}.}}{28}{figure.caption.18}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces MongoDB Atlas \texttt {Cluster0} overview showing active three-node replica set status, storage utilisation, operations, and active connections.}}{29}{figure.caption.19}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces MongoDB Atlas Data Explorer (\texttt {TR103.users} collection) showing user documents with \texttt {ObjectId} keys, bcrypt-hashed passwords (or \texttt {null} when unverified), and \texttt {isVerified} status.}}{30}{figure.caption.20}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces MongoDB Atlas Data Explorer (\texttt {TR103.tasks} collection) showing task documents bound to their owner via \texttt {user} \texttt {ObjectId} references, along with title, description, and category.}}{30}{figure.caption.21}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

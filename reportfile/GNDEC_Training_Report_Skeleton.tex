@@ -1,0 +1,1880 @@
+% ============================================================================
+% GNDEC CSE - FOUR-WEEK TRAINING REPORT
+% Student: Ayush Mehta | Roll: 2302489
+% Project: StudyFlow -- Student Task & Study Planner (MERN Stack)
+% Organisation: VproTech Digital, Mohali
+% Training Period: 26 June 2026 to 26 July 2026
+%
+% Compile with pdfLaTeX at least TWICE so that the contents, figure list,
+% table list, and page references are populated correctly.
+% ============================================================================
+
+\documentclass[a4paper,12pt,oneside]{report}
+
+% ---------------------------------------------------------------------------
+% LANGUAGE AND TYPEFACE
+% ---------------------------------------------------------------------------
+\usepackage[british]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath} % Times-style text and mathematics
+
+% ---------------------------------------------------------------------------
+% PAGE SIZE AND MARGINS (GNDEC specification)
+% ---------------------------------------------------------------------------
+\usepackage[a4paper,
+  left=3.5cm,
+  top=2.5cm,
+  right=1.25cm,
+  bottom=1.25cm
+]{geometry}
+
+% ---------------------------------------------------------------------------
+% SPACING
+% ---------------------------------------------------------------------------
+\usepackage{setspace}
+\doublespacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---------------------------------------------------------------------------
+% MATHEMATICS, FIGURES, TABLES, AND OTHER UTILITIES
+% ---------------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\contentsname}{Table of Contents}
+
+% Chapter title: Times-style, 16 pt, bold, uppercase, centred.
+\titleformat{\chapter}[block]
+  {\centering\normalfont\bfseries\fontsize{16}{20}\selectfont}
+  {CHAPTER \thechapter.}{1em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+
+% Main headings: 14 pt, bold. Subheadings: 12 pt, bold.
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14}{17}\selectfont}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+  {\thesubsubsection}{1em}{}
+
+% Figure and table captions: 10 pt, Times-style, italic, centred.
+\captionsetup[figure]{
+  font={footnotesize,it},
+  labelfont=bf,
+  labelsep=space,
+  justification=centering,
+  name=Figure
+}
+\captionsetup[table]{
+  font={footnotesize,it},
+  labelfont=bf,
+  labelsep=space,
+  justification=centering,
+  name=Table,
+  position=top
+}
+
+% Chapter-based numbering
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% Table body helper
+\newenvironment{gndectabular}[1]
+  {\begingroup\singlespacing\fontsize{10}{12}\selectfont\begin{tabular}{#1}}
+  {\end{tabular}\endgroup}
+
+% Code listings
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single
+}
+
+% ---------------------------------------------------------------------------
+% EDITABLE REPORT DETAILS
+% ---------------------------------------------------------------------------
+\newcommand{\ProjectTitle}{StudyFlow:\\Student Task \& Study Planner}
+\newcommand{\TrainingOrganisation}{VproTech Digital}
+\newcommand{\TrainingLocation}{Mohali}
+\newcommand{\TrainingPeriod}{June 2026 -- July 2026}
+\newcommand{\TrainingStartDate}{26 June 2026}
+\newcommand{\TrainingEndDate}{26 July 2026}
+\newcommand{\StudentName}{Ayush Mehta}
+\newcommand{\BranchName}{Computer Science and Engineering}
+\newcommand{\BranchRollNumber}{2315033}
+\newcommand{\UniversityRollNumber}{2302489}
+\newcommand{\DegreeName}{Bachelor of Technology}
+\newcommand{\TrainingSupervisor}{Mr.\ Ayush Srivastava}
+\newcommand{\ReportYear}{2026}
+
+\newcommand{\GNDECLogo}{%
+  \IfFileExists{gndeclogo.png}
+    {\includegraphics[height=3.2cm]{gndeclogo.png}}
+    {\fbox{\parbox[c][3.0cm][c]{3.0cm}{\centering GNDEC\\LOGO}}}%
+}
+
+\newcommand{\ProjectFigure}[2][0.78\textwidth]{%
+  \IfFileExists{#2}
+    {\includegraphics[width=#1,keepaspectratio]{#2}}
+    {\fbox{\parbox[c][5cm][c]{0.72\textwidth}{\centering\textbf{Figure placeholder}\\[4pt]\texttt{#2}\\[4pt]Replace with the actual project figure.}}}%
+}
+
+\newcommand{\frontheading}[1]{%
+  \begin{center}
+    \bfseries\fontsize{14}{17}\selectfont #1
+  \end{center}
+  \vspace{6mm}
+}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ============================================================================
+% DOCUMENT
+% ============================================================================
+\begin{document}
+\renewcommand{\contentsname}{Table of Contents}
+\pagenumbering{roman}
+\hypersetup{pageanchor=false}
+
+% ---------------------------------------------------------------------------
+% OUTER COVER / FRONT COVER
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{8mm}
+  {\fontsize{24}{29}\selectfont\bfseries\MakeUppercase{\ProjectTitle}\par}
+  \vspace{12mm}
+  {\fontsize{14}{17}\selectfont\bfseries REPORT\par}
+  \vspace{10mm}
+  {\normalsize SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENT FOR\\
+   FOUR WEEKS TRAINING\par}
+  \vspace{5mm}
+  {\large\bfseries at\\[2mm]
+   \TrainingOrganisation, \TrainingLocation\par}
+  {\normalsize (\TrainingStartDate{} to \TrainingEndDate{})\par}
+  \vspace{13mm}
+  {\normalsize SUBMITTED BY\par}
+  \vspace{3mm}
+  {\fontsize{14}{17}\selectfont\bfseries \StudentName\par}
+  {\normalsize Branch: \BranchName\par}
+  {\normalsize Branch Roll No.: \BranchRollNumber\par}
+  {\normalsize Univ. Roll No.: \UniversityRollNumber\par}
+  \vspace{8mm}
+  \GNDECLogo
+  \vfill
+  {\bfseries Department of Computer Science and Engineering\par}
+  {\bfseries GURU NANAK DEV ENGINEERING COLLEGE\par}
+  {\fontsize{14}{17}\selectfont LUDHIANA, INDIA\par}
+\end{center}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+% INNER TITLE PAGE
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{12mm}
+  {\fontsize{24}{29}\selectfont\bfseries\MakeUppercase{\ProjectTitle}\par}
+  \vspace{12mm}
+  {\fontsize{14}{17}\selectfont\bfseries REPORT\par}
+  \vspace{10mm}
+  {\normalsize SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENT FOR\\
+   FOUR WEEKS TRAINING\par}
+  \vspace{5mm}
+  {\large\bfseries at\\[2mm]
+   \TrainingOrganisation, \TrainingLocation\par}
+  {\normalsize (\TrainingStartDate{} to \TrainingEndDate{})\par}
+  \vspace{17mm}
+  {\normalsize SUBMITTED BY\par}
+  \vspace{3mm}
+  {\fontsize{14}{17}\selectfont\bfseries \StudentName\par}
+  {\normalsize Branch: \BranchName\par}
+  {\normalsize Branch Roll No.: \BranchRollNumber\par}
+  {\normalsize Univ. Roll No.: \UniversityRollNumber\par}
+  \vfill
+  {\bfseries Department of Computer Science and Engineering\par}
+  {\bfseries GURU NANAK DEV ENGINEERING COLLEGE\par}
+  {\fontsize{14}{17}\selectfont LUDHIANA, INDIA\par}
+\end{center}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+% ---------------------------------------------------------------------------
+% CERTIFICATE
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{CERTIFICATE}
+\begin{center}
+ \includegraphics[width=1.0\textwidth]{./images/certificate.png}
+\end{center}
+
+% ---------------------------------------------------------------------------
+% CANDIDATE'S DECLARATION
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{CANDIDATE'S DECLARATION}
+
+\noindent
+I, \textbf{\StudentName}, hereby declare that I have undertaken four weeks training at
+\textbf{\TrainingOrganisation}, \TrainingLocation, during the period from
+\textbf{\TrainingStartDate} to \textbf{\TrainingEndDate}, in partial fulfilment of the
+requirements for the award of the degree of \textbf{\DegreeName} in \textbf{\BranchName}
+at Guru Nanak Dev Engineering College, Ludhiana.\\
+\noindent
+The work presented in this report is an authentic record of the training undertaken by me.
+This report, in whole or in part, has not been submitted to any other institution for the
+award of any degree or diploma.
+
+\vspace{18mm}
+\noindent
+(\StudentName)\\
+Branch Roll No.: \BranchRollNumber\\
+University Roll No.: \UniversityRollNumber
+
+\vspace{20mm}
+\noindent
+The four weeks training Viva-Voce Examination of \StudentName{} has been held on
+\rule{3cm}{0.4pt} and accepted.
+
+\vspace{28mm}
+\noindent
+\begin{tabularx}{\textwidth}{X X}
+  \centering Signature of External Examiner & \centering Signature of Internal Examiner
+\end{tabularx}
+\addcontentsline{toc}{chapter}{Candidate's Declaration}
+
+% ---------------------------------------------------------------------------
+% ABSTRACT
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{ABSTRACT}
+
+\noindent
+This report documents the four-week industrial training undertaken at VproTech Digital,
+Mohali, from 26 June 2026 to 26 July 2026, as part of the TR103 Summer Training programme
+of the Department of Computer Science and Engineering, Guru Nanak Dev Engineering College,
+Ludhiana.\\
+\noindent
+The training culminated in the design, development, and cloud deployment of
+\textbf{StudyFlow} --- a full-stack MERN (MongoDB, Express.js, React, Node.js) web
+application for student academic task management. StudyFlow enables students to create,
+categorise, and track academic tasks across four categories (Assignments, Exams, Projects,
+and Personal), monitor completion through a live dashboard, and manage their account
+lifecycle entirely online.\\
+\noindent
+The backend REST API is built with Express.js and Mongoose, and implements stateless JWT
+authentication, bcrypt password hashing, and a four-tier transactional email pipeline using
+the Resend HTTPS API as the primary transport to bypass cloud SMTP port restrictions.
+The React~18 frontend, bundled with Vite, is a responsive single-page application with
+protected routing, real-time task filtering, and a modal-based task form. The application
+is deployed on a zero-cost production stack --- MongoDB Atlas (database), Render (backend),
+and Netlify (frontend) --- with all core user flows verified live in production.\\
+\noindent
+The training provided hands-on experience with modern full-stack web development, cloud
+deployment, debugging complex multi-service integrations, and professional engineering
+documentation.
+\addcontentsline{toc}{chapter}{Abstract}
+
+% ---------------------------------------------------------------------------
+% ACKNOWLEDGEMENT
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{ACKNOWLEDGEMENT}
+\noindent
+I express my deepest sense of gratitude to Dr. Sehijpal Singh, Principal, Guru Nanak Dev
+Engineering College, Ludhiana, for providing the necessary facilities and environment for
+carrying out the training successfully. I am equally thankful to Dr. Kiran Jyoti, Head,
+Department of Computer Science and Engineering, for her valuable support, motivation, and
+guidance during the course of the training.\\
+\noindent
+I would also like to express my heartfelt thanks to the management and staff of VproTech
+Digital, Mohali for providing me the opportunity to undergo industrial training. I extend my
+sincere appreciation to Mr. Ayush Srivastava for his continuous guidance, insightful
+lectures, and support throughout the training period. I am also thankful to Mr. Prince Paul
+Singh, Technical Manager, for facilitating the overall training programme, and to
+Ms. Mamta Panwar (Human Resources), for her assistance in administrative and
+certification matters.\\
+\noindent
+Lastly, I extend my gratitude to all my faculty members, friends, and family who directly
+or indirectly helped me during this training and in preparing this report.
+
+\vspace{12mm}
+\noindent
+\textbf{\StudentName}\\
+University Roll No.: \UniversityRollNumber
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+% ---------------------------------------------------------------------------
+% ABOUT THE COMPANY
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{ABOUT THE COMPANY}
+\noindent
+VProTech Digital is an IT training and digital-services organisation
+located in Phase 5, Sector 58, Mohali, Punjab. Its activities include
+providing technical training to students in areas such as web development,
+web design, Android application development, and digital marketing.
+The organisation also offers digital services, including website and
+mobile application development, and branding solutions
+\cite{vprotech-about}.\\
+\noindent
+The four-week training undertaken at the organisation was primarily
+educational in nature and focused on introductory full-stack web
+development using the MERN stack, comprising MongoDB, Express.js,
+React, and Node.js. The training involved learning fundamental concepts,
+understanding the interaction between different components of a web
+application, and applying this knowledge through guided practical
+exercises. Towards the end of the programme, a basic web application
+was developed and deployed as a practical exercise. The work was
+limited to learning activities and project-based practice, rather
+than participation in the organisation's live client projects.
+
+\addcontentsline{toc}{chapter}{About the Company/Industry/Institute}
+
+% ---------------------------------------------------------------------------
+% LIST OF FIGURES AND LIST OF TABLES
+% ---------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\clearpage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+% ---------------------------------------------------------------------------
+% NOTATIONS / NOMENCLATURE
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{NOTATIONS AND NOMENCLATURE}
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} X}
+  \texttt{req}      & HTTP request object in Express.js middleware and controllers \\
+  \texttt{res}      & HTTP response object in Express.js middleware and controllers \\
+  \texttt{next}     & Express.js next-function for passing control to the next middleware \\
+  \texttt{\_id}     & MongoDB document primary key (ObjectId, auto-generated) \\
+  \texttt{JWT}      & JSON Web Token; a compact, URL-safe bearer token \\
+  \texttt{bcrypt}   & Cryptographic password hashing function (cost factor 12) \\
+  \texttt{SPA}      & Single-Page Application; client-side rendered web application \\
+  \texttt{CDN}      & Content Delivery Network \\
+  \texttt{HTTPS}    & HyperText Transfer Protocol Secure (port 443) \\
+  \texttt{SMTP}     & Simple Mail Transfer Protocol \\
+  \texttt{dist}     & Vite production build output directory \\
+  \texttt{.env}     & Environment variable configuration file (git-ignored) \\
+\end{tabularx}}
+\addcontentsline{toc}{chapter}{Notations and Nomenclature}
+
+% ---------------------------------------------------------------------------
+% DEFINITIONS, ACRONYMS AND ABBREVIATIONS
+% ---------------------------------------------------------------------------
+\clearpage
+\frontheading{DEFINITIONS, ACRONYMS AND ABBREVIATIONS}
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} X}
+  API    & Application Programming Interface \\
+  CDN    & Content Delivery Network \\
+  CORS   & Cross-Origin Resource Sharing \\
+  CRUD   & Create, Read, Update, Delete \\
+  CSS    & Cascading Style Sheets \\
+  DOM    & Document Object Model \\
+  ES     & ECMAScript (JavaScript language specification standard) \\
+  HTML   & HyperText Markup Language \\
+  HTTPS  & HyperText Transfer Protocol Secure \\
+  IDE    & Integrated Development Environment \\
+  JSON   & JavaScript Object Notation \\
+  JWT    & JSON Web Token \\
+  MERN   & MongoDB, Express.js, React, Node.js (full-stack technology combination) \\
+  MVP    & Minimum Viable Product \\
+  NBA    & National Board of Accreditation \\
+  NoSQL  & Non-relational (document-oriented) database management system \\
+  npm    & Node Package Manager \\
+  ODM    & Object Document Mapper \\
+  PaaS   & Platform as a Service \\
+  PO     & Programme Outcome (NBA accreditation framework) \\
+  PSO    & Programme Specific Outcome \\
+  REST   & Representational State Transfer \\
+  SDG    & Sustainable Development Goal (United Nations) \\
+  SMTP   & Simple Mail Transfer Protocol \\
+  SPA    & Single-Page Application \\
+  SRV    & Service record (DNS entry used by MongoDB Atlas connection strings) \\
+  UI     & User Interface \\
+  URL    & Uniform Resource Locator \\
+  UX     & User Experience \\
+  Vite   & Next-generation JavaScript build tool and development server \\
+  VS Code & Visual Studio Code (Microsoft source code editor) \\
+\end{tabularx}}
+\addcontentsline{toc}{chapter}{Definitions, Acronyms and Abbreviations}
+
+% ---------------------------------------------------------------------------
+% TABLE OF CONTENTS
+% ---------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{Table of Contents}
+\tableofcontents
+
+% ===========================================================================
+% MAIN REPORT - ARABIC PAGE NUMBERS START AT 1
+% ===========================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ---------------------------------------------------------------------------
+% CHAPTER 1 - INTRODUCTION
+% ---------------------------------------------------------------------------
+\chapter{Introduction}
+
+\section{Introduction to Organization}
+
+\noindent
+VProTech Digital is a technology training and digital-services firm located in Phase~5,
+Sector~58, Mohali, Punjab, India. The organisation's principal activities include imparting
+technical training to engineering students in full-stack web development, Android application
+development, web design, and digital marketing, while simultaneously offering commercial
+digital services such as custom website development, mobile application development, and
+branding solutions \cite{vprotech-about}.\\
+\noindent
+The company operates with a team of industry practitioners who deliver structured training
+programmes aligned to current technology stacks and industry practices. For the TR103 Summer
+Training engagement, the organisation assigned a dedicated technical trainer,
+Mr.~Ayush Srivastava, supported by Mr.~Prince Paul Singh (Technical Manager) for programme
+coordination and Ms.~Mamta Panwar (Human Resources) for administrative facilitation.\\
+\noindent
+The four-week programme was structured around the MERN stack --- MongoDB, Express.js, React,
+and Node.js. It began with foundational web technology revision (HTML5, CSS3, modern
+JavaScript), progressed through backend API design, database modelling, and authentication,
+then advanced to React frontend development, and concluded with cloud deployment and
+production hardening. The training organisation provided guided practical exercises, code
+reviews, and infrastructure access to support the capstone project.
+
+\section{Introduction to Project}
+
+\noindent
+\textbf{StudyFlow} is a full-stack MERN web application engineered to streamline student
+productivity through organised task scheduling, deadline tracking, and progress analytics.
+The project was conceived during the first week of training in response to a clearly
+identified student productivity problem: engineering students routinely struggle to manage
+concurrent commitments spanning assignments, examination revision, project milestones, and
+personal study goals, leading to missed deadlines and increased academic stress.\\
+\noindent
+The application provides a secure, per-user environment in which students can create and
+categorise tasks, track completion status through a live dashboard, receive deadline
+reminders via email, and manage their account lifecycle entirely online. StudyFlow is
+accessible from any modern browser and was deployed as a production-grade application on
+a zero-cost cloud infrastructure stack comprising MongoDB Atlas, Render, and Netlify.\\
+\noindent
+The official project summary prepared for academic evaluation is as follows:
+
+\begin{quote}
+\textit{StudyFlow is a full-stack MERN web application engineered to streamline student
+productivity through organised task scheduling, milestone tracking, and priority management.
+It features secure JWT-based authentication, real-time deadline monitoring, and progress
+analytics to help learners stay organised and reduce academic stress.}
+\end{quote}
+
+\noindent
+The live backend API is accessible at \url{https://study-planner-gal1.onrender.com}.
+
+\section{Project Category}
+
+\noindent
+StudyFlow falls under the \textbf{Internet-based application and system development}
+category. It is a client-server web application with a RESTful JSON API backend, a React
+single-page application frontend, a cloud-hosted NoSQL database, and cloud-based
+transactional email delivery. The project involves full-stack software engineering
+encompassing database design, API design, frontend component development, authentication,
+and cloud deployment.
+
+\section{Objectives}
+
+\noindent
+The technical and practical objectives of the project and training were as follows.
+
+\begin{enumerate}
+  \item To acquire hands-on proficiency in the MERN technology stack through structured
+        daily exercises and guided project work.
+  \item To design and implement a secure, multi-user RESTful API with stateless JWT
+        authentication, bcrypt password hashing, and email-verified account onboarding.
+  \item To build a responsive React single-page application with client-side routing,
+        protected pages, real-time task filtering, and modal-based task management.
+  \item To provision and connect a cloud MongoDB Atlas database cluster and deploy the
+        backend and frontend to Render and Netlify respectively.
+  \item To implement a resilient multi-tier transactional email pipeline capable of
+        operating within the SMTP port restrictions of cloud PaaS environments.
+  \item To document the project in alignment with UN Sustainable Development Goals and
+        NBA Programme Outcomes for academic accreditation purposes.
+\end{enumerate}
+
+\section{Problem Formulation}
+
+\noindent
+\textbf{Problem:} Engineering students at GNDEC and similar institutions manage assignments,
+examination schedules, project deadlines, and personal study goals across multiple subjects
+simultaneously. Without a centralised, structured tool, task tracking is fragmented across
+messaging apps, notebooks, and plain text files, resulting in missed deadlines, inefficient
+revision planning, and heightened academic stress.\\
+\noindent
+\textbf{Scope:} StudyFlow addresses this problem for students who have internet access and
+a modern browser. The application supports a single logged-in user per session and manages
+academic tasks across four categories: Assignments, Exams, Projects, and Personal.\\
+\noindent
+\textbf{Stakeholders:} The primary users are undergraduate engineering students. Secondary
+stakeholders include faculty evaluators and training supervisors who assess the project.\\
+\noindent
+\textbf{Constraints:} Infrastructure is limited to free tiers of MongoDB Atlas, Render, and
+Netlify. Render's Free Tier blocks outbound SMTP connections (ports 25, 465, 587), requiring
+HTTPS-based transactional email delivery. The Resend Free Tier sandboxes outbound email to
+the registered account owner's address only.\\
+\noindent
+\textbf{Expected Outcome:} A fully deployed, production-verified MERN application supporting
+complete user and task lifecycle management, with comprehensive documentation.
+
+\section{Identification / Recognition of Need}
+
+\noindent
+Academic task management tools that exist commercially are general-purpose and not tailored
+to academic workflows. They often lack category-specific tracking for the
+assignment--exam--project cycle typical of engineering study, and do not offer a simple,
+free, browser-based experience with per-user data isolation.\\
+\noindent
+StudyFlow was designed to meet the specific need of a lightweight, free, secure,
+browser-based academic planner with deadline-awareness and category-driven organisation
+directly relevant to engineering coursework. The identification of this need was validated
+through personal experience and peer consultation during the initial days of the training
+programme.
+
+\section{Existing System}
+
+\noindent
+Before StudyFlow, typical student task management relied on one or more of the following
+approaches.
+
+\begin{itemize}
+  \item \textbf{Physical planners and notebooks:} Non-searchable, easily lost, and unable
+        to provide deadline reminders.
+  \item \textbf{WhatsApp and messaging groups:} Informal deadline tracking with no
+        structured categorisation or completion tracking.
+  \item \textbf{General-purpose tools (Google Keep, Notion):} Not tailored to academic
+        categories; free tiers often limited; no built-in progress analytics.
+  \item \textbf{University portals:} Typically limited to announcements; do not support
+        personal task creation, completion toggling, or progress dashboards.
+\end{itemize}
+
+\noindent
+The common limitations across these approaches include the absence of per-user accounts with
+secure access, no structured category taxonomy aligned to academic work types, no deadline
+progress visualisation, and no per-task completion tracking.
+
+\section{Proposed System}
+
+\noindent
+StudyFlow proposes a full-stack web application providing the following capabilities.
+
+\begin{itemize}
+  \item \textbf{Secure per-user accounts} with email-verified registration, JWT
+        authentication, and bcrypt-hashed credential storage.
+  \item \textbf{Structured task management} across four academic categories
+        (Assignments, Exams, Projects, Personal) with title, description, deadline,
+        and completion state.
+  \item \textbf{Live dashboard analytics} showing total, pending, and completed task
+        counts, a completion progress bar, and category breakdowns.
+  \item \textbf{Advanced filtering and search} by status (All / Pending / Completed), by
+        category, and by keyword across task titles and descriptions.
+  \item \textbf{Complete account self-service:} profile updates, password change, password
+        reset via email, and direct credential-verified account deletion with cascading task
+        removal.
+  \item \textbf{Transactional email notifications} for account verification and password
+        reset, delivered via a resilient four-tier HTTPS-first pipeline.
+\end{itemize}
+
+\section{Unique Features of the System}
+
+\begin{enumerate}
+  \item \textbf{Email-first registration:} The signup form collects only the user's full
+        name and email address. The user creates their password only after clicking the
+        verification link dispatched to their inbox, preventing account creation under
+        unowned email addresses.
+  \item \textbf{Four-tier email pipeline:} The email service attempts delivery in priority
+        order through the Resend HTTPS API (Tier~1), a Google Apps Script webhook
+        (Tier~2), the Brevo HTTPS API (Tier~3), and Nodemailer SMTP (Tier~4), with
+        isolated error handling so a failure at any tier automatically falls through to
+        the next.
+  \item \textbf{Credential-verified cascade account deletion:} Account deletion requires
+        the user to re-enter their username and password directly, without any email link.
+        All associated tasks are deleted atomically from MongoDB before the user document
+        is removed.
+  \item \textbf{On-screen activation and reset fallback:} When email delivery is restricted
+        by the Resend free-tier sandbox, the backend returns the activation or reset link
+        directly in the JSON response, and the frontend renders it on-screen, ensuring
+        evaluator and multi-user demonstrations are never blocked.
+  \item \textbf{Non-blocking server startup:} \texttt{verifyMailer()} is called after
+        \texttt{app.listen()} as a background task (using \texttt{.catch}), so Render
+        deployments bind their port in under two seconds regardless of SMTP network
+        availability.
+  \item \textbf{Automatic URL normalisation:} The frontend API client normalises
+        \texttt{VITE\_API\_URL} at runtime --- trimming whitespace and trailing slashes and
+        appending \texttt{/api} if absent --- before falling back to a hard-coded production
+        HTTPS URL for safety.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+% CHAPTER 2 - REQUIREMENT ANALYSIS AND SYSTEM SPECIFICATION
+% ---------------------------------------------------------------------------
+\chapter{Requirement Analysis and System Specification}
+
+\section{Feasibility Study (Technical, Economical, Operational)}
+
+\subsection*{Technical Feasibility}
+
+\noindent
+The technical requirements for StudyFlow were fully satisfied by freely available, mature
+open-source technologies. Node.js~(LTS) and npm are available for Windows, macOS, and
+Linux. MongoDB Atlas provides a free-tier M0 cluster sufficient for development and
+low-traffic production use. Render and Netlify each offer free-tier hosting plans adequate
+for a training project. The developer's workstation (Windows, VS~Code) provided a suitable
+local development environment. No specialised hardware or licensed software was required.
+
+\subsection*{Economic Feasibility}
+
+\noindent
+The entire StudyFlow infrastructure operates at \textbf{zero recurring cost} by leveraging
+the free tiers of four cloud services.
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|X|l|}
+  \hline
+  \textbf{Service} & \textbf{Usage} & \textbf{Monthly Cost} \\ \hline
+  MongoDB Atlas M0  & Cloud database (512~MB storage) & \$0 \\ \hline
+  Render Free Web   & Backend API hosting              & \$0 \\ \hline
+  Netlify Free      & Frontend CDN hosting             & \$0 \\ \hline
+  Resend Free       & 100 emails/day transactional     & \$0 \\ \hline
+  GitHub            & Source code repository           & \$0 \\ \hline
+  \multicolumn{2}{|l|}{\textbf{Total}}                 & \textbf{\$0} \\ \hline
+\end{tabularx}}
+
+\subsection*{Operational Feasibility}
+
+\noindent
+StudyFlow requires only a modern browser and internet access --- no installation is needed
+by end users. The backend starts automatically on Render when traffic arrives; Netlify
+serves the static frontend from global edge nodes. Administrative maintenance is minimal:
+environment variables are managed through the Render and Netlify dashboards; database
+management is performed through the MongoDB Atlas web console.
+
+\subsection*{Software Requirement Specification Document}
+
+\subsection*{Data Requirements}
+
+\noindent
+\textbf{User data:} name (string, required, max 60 characters), email (unique, lowercase,
+regex-validated), password (bcrypt hash; stored as \texttt{null} until email is verified),
+\texttt{isVerified} (boolean, default \texttt{false}), and three pairs of token and expiry
+fields for email verification, password reset, and account deletion.\\
+\noindent
+\textbf{Task data:} title (string, required, max 100 characters), description (string,
+optional, max 1000 characters), category (enum: \texttt{Assignments}, \texttt{Exams},
+\texttt{Projects}, \texttt{Personal}; default \texttt{Assignments}), deadline (Date,
+optional), completed (boolean, default \texttt{false}), user reference (MongoDB ObjectId
+pointing to the owning User document), and automatic timestamps.\\
+\noindent
+\textbf{Storage:} All data persists in the MongoDB Atlas cloud cluster in the
+\texttt{student\_planner} database. No local file storage is used. JWT tokens are stored
+in the browser's \texttt{localStorage} under the key \texttt{sp\_token}.
+
+\subsection*{Functional Requirements}
+
+\begin{enumerate}
+  \item[FR-01] The system shall allow a new user to register using only their full name
+               and email address, dispatching a 24-hour email verification link before
+               account activation.
+  \item[FR-02] After clicking the verification link, the user shall be presented with a
+               password creation form; successful submission shall activate the account
+               and issue a JWT valid for seven days.
+  \item[FR-03] A verified user shall be able to log in with their email and password and
+               receive a signed JWT for subsequent authenticated requests.
+  \item[FR-04] An authenticated user shall be able to create a task specifying title,
+               optional description, category, and optional deadline.
+  \item[FR-05] An authenticated user shall be able to view all their tasks, with
+               client-side filtering by status and category and keyword search.
+  \item[FR-06] An authenticated user shall be able to edit any of their tasks.
+  \item[FR-07] An authenticated user shall be able to toggle the completion status of any
+               of their tasks.
+  \item[FR-08] An authenticated user shall be able to delete any of their tasks.
+  \item[FR-09] The dashboard shall display live counts of total, pending, and completed
+               tasks, and a completion percentage progress indicator.
+  \item[FR-10] An authenticated user shall be able to update their display name.
+  \item[FR-11] An authenticated user shall be able to change their password by supplying
+               the current password and a new password (minimum six characters).
+  \item[FR-12] A user who has forgotten their password shall be able to request a
+               one-hour time-limited reset link via email.
+  \item[FR-13] A user shall be able to permanently delete their account by providing their
+               username or email and password; all associated tasks shall be deleted
+               atomically before the user document is removed.
+\end{enumerate}
+
+\subsection*{Performance Requirements}
+
+\begin{itemize}
+  \item The Express server shall bind its listening port within two seconds of startup on
+        Render, achieved by running the mailer verification as a background task.
+  \item API responses for authenticated task operations shall return within two seconds
+        under normal load on the Render Free Tier.
+  \item The Vite production frontend build shall be served from Netlify's CDN with global
+        edge latency.
+\end{itemize}
+
+\subsection*{Dependability Requirements}
+
+\begin{itemize}
+  \item All database operations use MongoDB Atlas with automatic cloud replication;
+        local data loss risk is eliminated.
+  \item The email pipeline implements four-tier fallback; at least the Resend HTTPS tier
+        (port 443) is available on cloud infrastructure regardless of SMTP blocking.
+  \item JWT tokens are validated on every protected request to prevent stale session access.
+\end{itemize}
+
+\subsection*{Maintainability Requirements}
+
+\begin{itemize}
+  \item The backend is organised into separate \texttt{config/}, \texttt{controllers/},
+        \texttt{middleware/}, \texttt{models/}, \texttt{routes/}, and \texttt{utils/}
+        directories, following separation of concerns.
+  \item The frontend is organised into \texttt{components/}, \texttt{context/}, and
+        \texttt{pages/} directories; all API calls are centralised in
+        \texttt{src/api.js}.
+  \item Environment configuration is managed exclusively through \texttt{.env} files and
+        cloud dashboard variables; secrets are never committed to version control.
+\end{itemize}
+
+\subsection*{Security Requirements}
+
+\begin{itemize}
+  \item All passwords shall be hashed with \texttt{bcryptjs} at a cost factor of 12
+        before storage; plaintext passwords shall never be persisted.
+  \item All protected API routes shall require a valid, unexpired JWT in the
+        \texttt{Authorization: Bearer} header, enforced by the \texttt{protect}
+        middleware in \texttt{authMiddleware.js}.
+  \item API responses shall never include the password hash or security token fields.
+  \item Account deletion requires direct re-authentication (username or email and
+        password), not an email link, so it remains secure even when email delivery fails.
+  \item CORS is configured to allow requests from \texttt{.netlify.app} domains,
+        \texttt{localhost}, and the value of \texttt{CLIENT\_URL}.
+\end{itemize}
+
+\subsection*{Look and Feel Requirements}
+
+\begin{itemize}
+  \item The interface shall use a clean, light-background design with a persistent sidebar
+        and topbar for navigation and user context.
+  \item Status and category filters shall be interactive buttons with visible active states.
+  \item The application shall be responsive and usable on desktop and mobile viewports
+        using CSS flexbox and grid with media query breakpoints.
+  \item The task creation and editing form shall appear as a modal overlay, disabling the
+        submit button while a save operation is in progress.
+\end{itemize}
+
+\section{Validation}
+
+\noindent
+Requirements were validated through iterative end-to-end testing against a locally running
+MongoDB instance during development and against the live production stack at the end of
+Week~4. Each functional requirement was exercised through the browser UI. API requests and
+resulting database documents were inspected manually. The \texttt{GET /api/health} endpoint
+confirmed server and database connectivity, and the \texttt{GET /api/debug-mail} endpoint
+confirmed transactional email dispatch. All thirteen functional requirements were verified
+as met in production.
+
+\section{Expected Hurdles}
+
+\begin{enumerate}
+  \item \textbf{Cloud SMTP blocking:} Render's Free Tier drops outbound TCP connections on
+        SMTP ports (25, 465, 587), rendering traditional Nodemailer SMTP integrations
+        inoperable on the production host.
+  \item \textbf{Resend sandbox restriction:} Resend's free tier without a custom verified
+        domain restricts outbound email to the registered account owner's address,
+        blocking multi-user evaluator testing.
+  \item \textbf{Nested Git repository:} The monorepo structure created a nested
+        \texttt{.git} directory inside the project subfolder, preventing source files from
+        being tracked by the root repository.
+  \item \textbf{Netlify Secrets Scanner:} Netlify's automated secret scanner flagged
+        environment variable names and blocked the build pipeline with exit code~2.
+  \item \textbf{SPA routing 404s:} React Router client-side routes returned HTTP~404 on
+        hard refresh because Netlify's static server did not know to serve
+        \texttt{index.html} for all paths.
+  \item \textbf{Render startup timeout:} A blocking \texttt{await verifyMailer()} call
+        during server startup caused Render to stall for 120~seconds when SMTP was
+        unreachable, before the fix that moved it to a background task.
+\end{enumerate}
+
+\section{SDLC Model to be Used}
+
+\noindent
+The \textbf{Incremental Development} model was adopted for StudyFlow, constrained to the
+four-week training timeline. Each week corresponded to a vertical increment delivering a
+working, testable software layer.
+
+\begin{itemize}
+  \item \textbf{Week~1 (Increment~1):} Foundational web technology revision, project
+        scoping, data modelling, and scaffolding.
+  \item \textbf{Week~2 (Increment~2):} Fully functional Express REST API with MongoDB
+        integration, JWT authentication, and all task and auth endpoints verified locally.
+  \item \textbf{Week~3 (Increment~3):} Complete React frontend integrated with the
+        backend, covering all user flows including task CRUD, auth pages, and email-first
+        registration.
+  \item \textbf{Week~4 (Increment~4):} Cloud deployment, production hardening, email
+        pipeline resilience, and documentation.
+\end{itemize}
+
+\noindent
+This model was preferred over the Waterfall model because it allowed backend and frontend
+concerns to be addressed sequentially, reducing integration risk within a solo-developer,
+four-week time constraint.
+
+% ---------------------------------------------------------------------------
+% CHAPTER 3 - SYSTEM DESIGN
+% ---------------------------------------------------------------------------
+\chapter{System Design}
+
+\section{Design Approach}
+
+\noindent
+StudyFlow adopts a \textbf{component-based, layered design} approach. The backend follows a
+layered architecture (routes $\rightarrow$ middleware $\rightarrow$ controllers
+$\rightarrow$ models) aligned with the Model-View-Controller (MVC) pattern. The frontend
+follows a component-based architecture using React functional components and hooks, with
+global authentication state managed through the React Context API. Data exchange between
+client and server uses the REST architectural style with JSON payloads over HTTPS.\\
+\noindent
+Separation of concerns into distinct layers makes each layer independently testable and
+replaceable. React's component model promotes reuse --- a single \texttt{TaskForm}
+component serves both create and edit workflows. RESTful APIs are stateless by design,
+simplifying session management and client implementation.
+
+\section{Detailed Design}
+
+\subsection*{Backend Architecture}
+
+\noindent
+The Express application is structured into the following modules.
+
+\begin{itemize}
+  \item \texttt{server.js} --- Application entry point: loads environment variables,
+        configures CORS and JSON body-parsing middleware, mounts routers, starts the
+        HTTP listener, and calls \texttt{verifyMailer()} as a non-blocking background task.
+  \item \texttt{config/db.js} --- Mongoose connection helper establishing the MongoDB
+        Atlas connection and logging its state.
+  \item \texttt{middleware/authMiddleware.js} --- JWT verification middleware:
+        \texttt{protect} blocks unauthenticated requests; \texttt{optionalProtect}
+        attaches \texttt{req.user} if a valid token is present but does not block.
+  \item \texttt{middleware/errorHandler.js} --- Global error handler mapping Mongoose
+        validation and cast errors to consistent HTTP~400 JSON responses.
+  \item \texttt{models/User.js} --- Mongoose schema with a \texttt{pre("save")} bcrypt
+        hook, \texttt{matchPassword()} instance method, and \texttt{generateToken()} helper
+        using \texttt{crypto.randomBytes(32)}.
+  \item \texttt{models/Task.js} --- Mongoose schema binding every task to its owning
+        User via an ObjectId reference.
+  \item \texttt{controllers/authController.js} --- Handlers for all
+        \texttt{/api/auth} endpoints.
+  \item \texttt{controllers/taskController.js} --- Handlers for all
+        \texttt{/api/tasks} endpoints.
+  \item \texttt{utils/emailService.js} --- \texttt{sendMailPipeline}: four-tier
+        priority email delivery with isolated error handling at each tier.
+\end{itemize}
+
+\subsection*{Frontend Architecture}
+
+\noindent
+The React application is structured as follows.
+
+\begin{itemize}
+  \item \texttt{src/api.js} --- Centralised \texttt{request()} helper and typed
+        API method exports for all auth and task operations.
+  \item \texttt{src/context/AuthContext.jsx} --- Global authentication state;
+        session restoration on mount via \texttt{/api/auth/me}; \texttt{useAuth()} hook.
+  \item \texttt{src/App.jsx} --- React Router \texttt{Routes} configuration,
+        \texttt{Protected} route wrapper, and the main Dashboard component.
+  \item \texttt{src/components/TaskCard.jsx} --- Individual task display with toggle,
+        edit, and delete actions.
+  \item \texttt{src/components/TaskForm.jsx} --- Modal form for both creating and
+        editing tasks.
+  \item \texttt{src/pages/} --- \texttt{Login.jsx}, \texttt{Signup.jsx},
+        \texttt{VerifyEmail.jsx}, \texttt{ForgotPassword.jsx}, \texttt{ResetPassword.jsx},
+        \texttt{Profile.jsx}, \texttt{DeleteAccount.jsx}.
+\end{itemize}
+
+\clearpage
+\section{System Design Using Structured Analysis and Design Tools}
+
+\subsection*{System Architecture Diagram}
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.92\textwidth]{images/system-architecture.png}
+  \caption{StudyFlow three-tier cloud architecture: Netlify (frontend CDN), Render
+           (Express backend), MongoDB Atlas (cloud database), and Resend (email API).}
+  \label{fig:architecture}
+\end{figure}
+
+\clearpage
+
+\subsection*{REST API Endpoint Map}
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|l|X|}
+  \hline
+  \textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \hline
+  GET    & \texttt{/api/health}                   & Server and database health check \\ \hline
+  POST   & \texttt{/api/auth/register}            & Submit name and email; dispatch verification email \\ \hline
+  GET    & \texttt{/api/auth/verify-token}        & Validate verification token before password form \\ \hline
+  POST   & \texttt{/api/auth/complete-signup}     & Set password and activate account \\ \hline
+  POST   & \texttt{/api/auth/resend-verification} & Resend verification email \\ \hline
+  POST   & \texttt{/api/auth/login}               & Login; return signed JWT (7-day expiry) \\ \hline
+  GET    & \texttt{/api/auth/me}                  & Return authenticated user profile \\ \hline
+  GET    & \texttt{/api/auth/profile}             & Get user's name and email \\ \hline
+  PUT    & \texttt{/api/auth/profile}             & Update display name \\ \hline
+  PUT    & \texttt{/api/auth/change-password}     & Change password (requires current password) \\ \hline
+  POST   & \texttt{/api/auth/forgot-password}     & Request password reset email (1-hour token) \\ \hline
+  POST   & \texttt{/api/auth/reset-password}      & Set new password via token \\ \hline
+  POST   & \texttt{/api/auth/delete-account}      & Credential-verified account and task deletion \\ \hline
+  GET    & \texttt{/api/tasks}                    & List user's tasks (server-side filter: status, category) \\ \hline
+  GET    & \texttt{/api/tasks/stats}              & Dashboard aggregate statistics \\ \hline
+  POST   & \texttt{/api/tasks}                    & Create a new task \\ \hline
+  PUT    & \texttt{/api/tasks/:id}                & Update task fields (allowlist-filtered) \\ \hline
+  PATCH  & \texttt{/api/tasks/:id/toggle}         & Toggle task completion state \\ \hline
+  DELETE & \texttt{/api/tasks/:id}                & Delete a single task \\ \hline
+\end{tabularx}}
+
+\subsection*{Application Flowchart}
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.62\textwidth]{images/app-flowchart.png}
+  \caption{High-level StudyFlow application flowchart: user journey from registration
+           through task management to account deletion.}
+  \label{fig:flowchart}
+\end{figure}
+
+\subsection*{Level-1 Data Flow Diagram (DFD)}
+
+\noindent
+Figure~\ref{fig:dfd} illustrates the Level-1 Data Flow Diagram for StudyFlow, depicting the
+interaction between external entities (Student/User and Email Providers), the four core
+processing modules, and the two MongoDB Atlas data stores (\texttt{users} and \texttt{tasks}).
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.92\textwidth]{images/dfd-diagram.png}
+  \caption{Level-1 Data Flow Diagram showing data exchange between the user, backend
+           processes, MongoDB Atlas collections, and external email providers.}
+  \label{fig:dfd}
+\end{figure}
+
+\clearpage
+
+\subsection*{Multi-Tier Transactional Email Pipeline}
+
+\noindent
+Because Render's Free Tier blocks outbound SMTP ports (25, 465, and 587),
+\texttt{backend/utils/emailService.js} implements a four-tier priority pipeline that
+attempts HTTPS-based delivery first before falling back to local Nodemailer SMTP, as shown
+in Figure~\ref{fig:email-pipeline}.
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.92\textwidth]{images/email-pipeline.png}
+  \caption{Four-tier transactional email delivery pipeline (\texttt{sendMailPipeline}) with
+           isolated error fallback and on-screen evaluator resiliency.}
+  \label{fig:email-pipeline}
+\end{figure}
+
+\section{User Interface Design}
+
+\noindent
+The StudyFlow user interface follows a two-panel dashboard shell. The fixed left sidebar
+contains the application brand mark, a workspace link, and four interactive category filter
+buttons (Assignments, Exams, Projects, Personal) with a motivational tip card at the bottom.
+The fixed topbar displays the current date, the user's avatar initial, display name, a
+profile navigation button, and a logout button.\\
+\noindent
+The main content area contains four statistics summary cards (Total Tasks, Pending,
+Completed, and a progress bar card showing percentage), status tab buttons (All, Pending,
+Completed), a keyword search field, a category dropdown, and the task grid. Each task is
+rendered as a \texttt{TaskCard} with the task title, description preview, category badge,
+deadline, and action buttons.\\
+\noindent
+Modals are used for task creation and editing to maintain context without page navigation.
+Authentication pages (Login, Signup, Verify Email, Forgot Password, Reset Password,
+Profile, Delete Account) are rendered as full-page views managed by React Router~v7.
+The colour palette uses white card backgrounds and a light-grey shell. Mobile
+responsiveness is achieved through CSS flexbox and grid with breakpoint media queries
+in a custom \texttt{styles.css} file.
+
+\section{Database Design}
+
+\subsection{ER Diagrams}
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.95\textwidth]{images/er-diagram.png}
+  \caption{Entity-Relationship diagram for StudyFlow showing the \textit{User} and
+           \textit{Task} collections and their one-to-many relationship.}
+  \label{fig:er-diagram}
+\end{figure}
+
+\noindent
+The StudyFlow data model consists of two Mongoose collections.
+
+\clearpage
+\noindent\textbf{User collection fields:}
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|l|X|}
+  \hline
+  \textbf{Field} & \textbf{Type} & \textbf{Constraints / Notes} \\ \hline
+  \texttt{\_id}                       & ObjectId & Auto-generated primary key \\ \hline
+  \texttt{name}                       & String   & Required; max 60 characters \\ \hline
+  \texttt{email}                      & String   & Required; unique; lowercase; regex-validated \\ \hline
+  \texttt{password}                   & String   & Bcrypt hash; \texttt{null} until email verified \\ \hline
+  \texttt{isVerified}                 & Boolean  & Default \texttt{false} \\ \hline
+  \texttt{verificationToken}          & String   & 32-byte hex; \texttt{null} by default \\ \hline
+  \texttt{verificationTokenExpiry}    & Date     & 24 hours from dispatch \\ \hline
+  \texttt{resetPasswordToken}         & String   & 32-byte hex; \texttt{null} by default \\ \hline
+  \texttt{resetPasswordTokenExpiry}   & Date     & 1 hour from dispatch \\ \hline
+  \texttt{deleteAccountToken}         & String   & 32-byte hex; \texttt{null} by default \\ \hline
+  \texttt{deleteAccountTokenExpiry}   & Date     & Expiry for account deletion token \\ \hline
+  \texttt{createdAt / updatedAt}      & Date     & Auto-managed by Mongoose timestamps \\ \hline
+\end{tabularx}}
+
+\vspace{6pt}
+\noindent\textbf{Task collection fields:}
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|l|X|}
+  \hline
+  \textbf{Field} & \textbf{Type} & \textbf{Constraints / Notes} \\ \hline
+  \texttt{\_id}        & ObjectId & Auto-generated primary key \\ \hline
+  \texttt{user}        & ObjectId & Foreign key reference to \texttt{User.\_id}; required \\ \hline
+  \texttt{title}       & String   & Required; max 100 characters \\ \hline
+  \texttt{description} & String   & Optional; max 1000 characters; default empty string \\ \hline
+  \texttt{category}    & String   & Enum: \texttt{Assignments}, \texttt{Exams},
+                                    \texttt{Projects}, \texttt{Personal};
+                                    default \texttt{Assignments}; required \\ \hline
+  \texttt{deadline}    & Date     & Optional; default \texttt{null} \\ \hline
+  \texttt{completed}   & Boolean  & Default \texttt{false} \\ \hline
+  \texttt{createdAt / updatedAt} & Date & Auto-managed by Mongoose timestamps \\ \hline
+\end{tabularx}}
+
+\subsection{Normalization}
+
+\noindent
+MongoDB is a document-oriented NoSQL database and does not enforce relational normalisation
+forms. The StudyFlow data model was designed to minimise redundancy in a manner equivalent
+to Third Normal Form (3NF) for a relational schema. User information is stored once in the
+\texttt{users} collection; tasks reference the user by ObjectId rather than embedding user
+data, eliminating update anomalies. Dashboard statistics (totals, percentages, category
+breakdowns) are computed on demand via MongoDB aggregation pipelines and are not stored
+redundantly.
+
+\subsection{Database Manipulation}
+
+\noindent
+Task retrieval uses a compound query with dynamic filter construction and a sort that places
+pending tasks before completed ones and sorts by nearest deadline first.
+
+\begin{lstlisting}[caption={Task query with dynamic filtering and sort (taskController.js).}]
+const filter = { user: req.user._id };
+if (req.query.status === "pending")    filter.completed = false;
+if (req.query.status === "completed")  filter.completed = true;
+if (req.query.category) filter.category = req.query.category;
+const tasks = await Task.find(filter)
+  .sort({ completed: 1, deadline: 1, createdAt: -1 });
+\end{lstlisting}
+
+\noindent
+Dashboard statistics use \texttt{Promise.all} with three \texttt{countDocuments} calls and
+one aggregation pipeline running in parallel.
+
+\begin{lstlisting}[caption={Stats aggregation using Promise.all (taskController.js).}]
+const [total, completed, pending, categoryCounts] = await Promise.all([
+  Task.countDocuments({ user: userId }),
+  Task.countDocuments({ user: userId, completed: true }),
+  Task.countDocuments({ user: userId, completed: false }),
+  Task.aggregate([
+    { $match: { user: userId } },
+    { $group: { _id: "$category", count: { $sum: 1 } } }
+  ])
+]);
+res.json({ total, completed, pending, categories: categoryCounts });
+\end{lstlisting}
+
+\subsection{Database Connection Controls and Strings}
+
+\noindent
+The MongoDB Atlas connection string is stored exclusively in the \texttt{MONGODB\_URI}
+environment variable on the Render dashboard and in the local \texttt{backend/.env} file
+(which is listed in \texttt{.gitignore} and is never committed). The connection is
+established by \texttt{config/db.js} using \texttt{mongoose.connect(process.env.MONGODB\_URI)}.
+Network access in the Atlas cluster is restricted to the Render service's egress IP range.
+No connection credentials appear in any committed source file.
+
+\section{Methodology}
+
+\noindent
+Development followed a \textbf{test-as-you-build} methodology within the
+incremental SDLC model. For each feature, the Mongoose schema or API contract was defined
+first. The backend controller was then implemented and tested against a local MongoDB
+instance. The corresponding React component or page was implemented and connected to the
+backend through \texttt{src/api.js}. Full end-to-end browser verification was performed
+before the feature was considered complete and the next feature begun. This approach
+prevented accumulation of untested integration debt.
+
+% ---------------------------------------------------------------------------
+% CHAPTER 4 - IMPLEMENTATION, TESTING AND MAINTENANCE
+% ---------------------------------------------------------------------------
+\chapter{Implementation, Testing and Maintenance}
+
+\section{Languages, IDEs, Tools and Technologies Used for Implementation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Technologies used in StudyFlow implementation.}
+  \label{tab:technologies}
+  {\singlespacing\fontsize{10}{12}\selectfont
+  \begin{tabularx}{0.95\textwidth}{|l|X|}
+    \hline
+    \textbf{Technology} & \textbf{Role} \\ \hline
+    Node.js (LTS)        & JavaScript runtime for the backend server \\ \hline
+    Express.js 4         & HTTP server framework; middleware pipeline; request routing \\ \hline
+    Mongoose 8           & MongoDB ODM: schema definition, validation, pre-save hooks \\ \hline
+    MongoDB Atlas        & Cloud-hosted NoSQL database; \texttt{student\_planner} cluster \\ \hline
+    jsonwebtoken         & JWT signing (\texttt{HS256}, 7-day expiry) and verification \\ \hline
+    bcryptjs             & Password hashing (cost factor 12) \\ \hline
+    Nodemailer           & SMTP email transport (Tier~4; local development fallback) \\ \hline
+    Resend API           & Primary HTTPS transactional email service (Tier~1; port 443) \\ \hline
+    Brevo API            & Secondary HTTPS transactional email service (Tier~3; port 443) \\ \hline
+    dotenv               & Environment variable loading from \texttt{.env} files \\ \hline
+    React 18             & Component-based frontend UI library \\ \hline
+    Vite 6               & Frontend build tool and development server (HMR) \\ \hline
+    React Router v7      & Client-side routing and protected route guards \\ \hline
+    Lucide React         & SVG icon library used for interface icons \\ \hline
+    CSS3 (custom)        & Responsive layout: flexbox, grid, CSS variables, media queries \\ \hline
+    Git / GitHub         & Version control; branches \texttt{main} and \texttt{development} \\ \hline
+    Render               & Backend cloud hosting (PaaS, free tier) \\ \hline
+    Netlify              & Frontend static hosting with global edge CDN \\ \hline
+    VS Code              & Primary IDE \\ \hline
+  \end{tabularx}}
+\end{table}
+
+\section{Coding Standards of Language Used}
+
+\begin{itemize}
+  \item \textbf{Module system:} ES modules (\texttt{import}/\texttt{export}) used
+        consistently across both backend (\texttt{"type": "module"} in
+        \texttt{package.json}) and frontend, eliminating CommonJS and ESM interop issues.
+  \item \textbf{Naming conventions:} \texttt{camelCase} for variables and functions;
+        \texttt{PascalCase} for React components and Mongoose models;
+        \texttt{UPPER\_SNAKE\_CASE} for environment variable names.
+  \item \textbf{Async/await:} All asynchronous operations use \texttt{async}/\texttt{await}
+        with \texttt{try\ldots catch} blocks in controllers; errors are passed to
+        \texttt{next(err)} for centralised handling.
+  \item \textbf{HTTP status codes:} Follow REST conventions --- 200~OK, 201~Created,
+        400~Bad Request, 401~Unauthorised, 403~Forbidden, 404~Not Found,
+        409~Conflict, 500~Internal Server Error.
+  \item \textbf{Security:} Password fields and security token fields are excluded from
+        all API response objects via \texttt{.select("-password")} and destructuring.
+  \item \textbf{Environment secrets:} All credentials are loaded from environment
+        variables; \texttt{.env} files are listed in \texttt{.gitignore}.
+  \item \textbf{Frontend hooks:} React functional components use only hooks
+        (\texttt{useState}, \texttt{useEffect}, \texttt{useMemo}, \texttt{useCallback},
+        \texttt{useContext}); no class components are used.
+\end{itemize}
+
+\section{Project Scheduling}
+
+\noindent
+The four-week training programme was scheduled as five working days per week, with one
+primary topic or deliverable per day. Figure~\ref{fig:gantt} visualises the four-week
+incremental timeline as a Gantt chart, and the detailed daily schedule is summarised in
+Table~\ref{tab:schedule}.
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.95\textwidth]{images/gantt-chart.png}
+  \caption{StudyFlow four-week incremental project schedule represented as a 20-day Gantt chart.}
+  \label{fig:gantt}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{StudyFlow four-week project schedule.}
+  \label{tab:schedule}
+  {\singlespacing\fontsize{10}{12}\selectfont
+  \begin{tabularx}{0.95\textwidth}{|l|l|X|}
+    \hline
+    \textbf{Week} & \textbf{Day} & \textbf{Activity / Deliverable} \\ \hline
+    Week 1 & Day 1 & Dev environment setup; HTML5 foundations; Git initialisation \\ \hline
+    Week 1 & Day 2 & CSS3 styling; Flexbox; personal portfolio page \\ \hline
+    Week 1 & Day 3 & Modern JavaScript (ES6+); React and Vite fundamentals \\ \hline
+    Week 1 & Day 4 & MERN architecture overview; StudyFlow project scoping \\ \hline
+    Week 1 & Day 5 & Data modelling (User, Task schemas); REST API contract; scaffolding \\ \hline
+    Week 2 & Day 1 & Express server setup; MongoDB connection; CORS; error middleware \\ \hline
+    Week 2 & Day 2 & Mongoose User and Task models; bcrypt pre-save hook; token helpers \\ \hline
+    Week 2 & Day 3 & Task CRUD controllers; dynamic filtering; aggregation stats endpoint \\ \hline
+    Week 2 & Day 4 & JWT auth middleware; login endpoint; protected routes \\ \hline
+    Week 2 & Day 5 & Profile management; password recovery; local API verification \\ \hline
+    Week 3 & Day 1 & React and Vite frontend init; API client; AuthContext \\ \hline
+    Week 3 & Day 2 & Dashboard shell; sidebar; topbar; stats cards; custom CSS \\ \hline
+    Week 3 & Day 3 & TaskForm modal; TaskCard component; end-to-end CRUD verification \\ \hline
+    Week 3 & Day 4 & Auth pages; protected routes; profile management page \\ \hline
+    Week 3 & Day 5 & Email-first signup flow; credential-verified account deletion \\ \hline
+    Week 4 & Day 1 & Git monorepo cleanup; MongoDB Atlas provisioning \\ \hline
+    Week 4 & Day 2 & Backend deployment on Render; non-blocking startup fix \\ \hline
+    Week 4 & Day 3 & Frontend deployment on Netlify; \texttt{netlify.toml} redirect rule; API URL fix \\ \hline
+    Week 4 & Day 4 & Multi-tier HTTPS email pipeline; sandbox resiliency fallbacks \\ \hline
+    Week 4 & Day 5 & End-to-end production testing; academic mapping; documentation \\ \hline
+  \end{tabularx}}
+\end{table}
+
+\section{Testing Techniques and Test Plans}
+
+\noindent
+Testing employed \textbf{black-box functional testing} at the API and UI level. Each
+functional requirement was exercised with valid inputs, invalid inputs, and boundary cases.
+Backend routes were tested directly via HTTP requests; frontend flows were tested through
+the browser UI on the live Netlify and Render deployment. Table~\ref{tab:test-plan}
+summarises the test cases and their observed results.
+
+\begin{table}[htbp]
+  \centering
+  \caption{StudyFlow test plan.}
+  \label{tab:test-plan}
+  {\singlespacing\fontsize{10}{12}\selectfont
+  \begin{tabularx}{0.95\textwidth}{|p{1.1cm}|X|X|l|}
+    \hline
+    \textbf{TC ID} & \textbf{Test Input / Action} & \textbf{Expected Result} & \textbf{Status} \\ \hline
+    TC-01 & Register with valid name and email & Verification email dispatched; unverified user record created in Atlas & Pass \\ \hline
+    TC-02 & Register with an already-verified email & HTTP 409 Conflict returned & Pass \\ \hline
+    TC-03 & Open verification link; set password & Account activated; JWT issued; dashboard accessible & Pass \\ \hline
+    TC-04 & Login with correct credentials & HTTP 200; JWT returned & Pass \\ \hline
+    TC-05 & Login with wrong password & HTTP 401 Unauthorised & Pass \\ \hline
+    TC-06 & Login with an unverified account & HTTP 403 Forbidden; ``Please verify your email'' message & Pass \\ \hline
+    TC-07 & Create a task with all fields filled & HTTP 201; task appears in dashboard list & Pass \\ \hline
+    TC-08 & Access any task endpoint without JWT & HTTP 401 Unauthorised & Pass \\ \hline
+    TC-09 & Edit a task ID belonging to another user & HTTP 404 Not Found (user-scoped query returns nothing) & Pass \\ \hline
+    TC-10 & Toggle task completion & Task \texttt{completed} field flips; counter updates & Pass \\ \hline
+    TC-11 & Filter tasks by category via sidebar button & Only tasks of that category shown & Pass \\ \hline
+    TC-12 & Search tasks by keyword & Matching titles and descriptions shown & Pass \\ \hline
+    TC-13 & Delete a task & HTTP 200; task removed from list & Pass \\ \hline
+    TC-14 & Forgot password flow & Reset email dispatched; token stored with 1-hour expiry & Pass \\ \hline
+    TC-15 & Reset password with an expired token & HTTP 400 ``reset link is invalid or has expired'' & Pass \\ \hline
+    TC-16 & Change password with wrong current password & HTTP 401 Unauthorised & Pass \\ \hline
+    TC-17 & Delete account with correct credentials & All tasks deleted; user removed; session cleared & Pass \\ \hline
+    TC-18 & \texttt{GET /api/health} & \texttt{\{"status":"ok","database":"connected"\}} & Pass \\ \hline
+    TC-19 & Hard refresh on \texttt{/profile} (Netlify) & Page loads correctly (\texttt{netlify.toml} redirect rule active) & Pass \\ \hline
+    TC-20 & Submit task form twice rapidly & Only one task created (submit button disabled during save) & Pass \\ \hline
+  \end{tabularx}}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% CHAPTER 5 - RESULTS AND DISCUSSIONS
+% ---------------------------------------------------------------------------
+\chapter{Results and Discussions}
+
+\section{User Interface Representation}
+
+\noindent
+StudyFlow's interface consists of a persistent application shell with a sidebar and topbar,
+and a main content region that renders the dashboard or full-page authentication views
+depending on the current route.
+
+\subsection{Brief Description of Various Modules of the System}
+
+\begin{enumerate}
+  \item \textbf{Authentication Module:} Handles email-first registration, email
+        verification, login, password reset, and session management. JWT tokens are issued
+        on successful account activation or login and stored in browser
+        \texttt{localStorage} under the key \texttt{sp\_token}.
+
+  \item \textbf{Task Management Module:} Provides full CRUD operations for tasks. The
+        \texttt{TaskForm} component is reused for both creation and editing. The
+        \texttt{TaskCard} component renders each task with its category badge, deadline,
+        and action buttons. All mutations trigger a unified \texttt{refresh()} callback
+        that re-fetches the task list and stats in parallel using \texttt{Promise.all}.
+
+  \item \textbf{Dashboard Analytics Module:} The \texttt{GET /api/tasks/stats} endpoint
+        returns aggregated counts using three parallel \texttt{countDocuments} calls and
+        one aggregation pipeline. The frontend renders these as summary cards (Total,
+        Pending, Completed) and a percentage progress bar.
+
+  \item \textbf{Filtering and Search Module:} A client-side \texttt{useMemo} hook
+        combines status tab selection, active category filter, and keyword search to
+        derive the visible task list from the full task array without additional API calls.
+
+  \item \textbf{Profile and Account Module:} The Profile page exposes display-name
+        updates and password-change forms. A Danger Zone section provides in-page account
+        deletion. The standalone \texttt{/delete-account} page provides public access to
+        deletion without requiring an active session.
+
+  \item \textbf{Email Service Module:} \texttt{sendMailPipeline} in
+        \texttt{backend/utils/emailService.js} attempts four delivery tiers in sequence
+        with isolated error handling. Resend HTTPS API is Tier~1 (primary); Nodemailer
+        SMTP is Tier~4 (local development fallback).
+\end{enumerate}
+
+\section{Snapshots of the System}
+
+\subsection{Login Screen}
+
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.24\textwidth]{images/login.png}
+  \caption{StudyFlow login screen (\texttt{/}): email and password fields with password
+           visibility toggle, forgot-password link, and signup navigation.}
+  \label{fig:login}
+\end{figure}
+
+\subsection{Signup Screen}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.24\textwidth]{images/signup.png}
+  \caption{Email-first signup screen (\texttt{/signup}): collects only full name and
+           email address; the user sets a password after clicking the verification link.}
+  \label{fig:signup}
+\end{figure}
+
+\subsection{Password Reset Screen}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.24\textwidth]{images/password_change.png}
+  \caption{Password reset screen (\texttt{/reset-password}): allows users arriving via a
+           verified reset token link to enter and confirm a new password.}
+  \label{fig:password-reset}
+\end{figure}
+
+\subsection{StudyFlow Dashboard}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.95\textwidth]{images/dashboard.png}
+  \caption{StudyFlow main dashboard (\texttt{/dashboard}): statistics summary cards,
+           completion progress bar, sidebar category filters, search box, and task list.}
+  \label{fig:dashboard}
+\end{figure}
+
+\clearpage
+\subsection{StudyFlow Profile}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.95\textwidth]{images/profile.png}
+  \caption{Profile management page (\texttt{/profile}): account information, in-session
+           password change form, sign-out control, and Danger Zone account deletion.}
+  \label{fig:profile}
+\end{figure}
+
+\subsection{Render Status Page}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.74\textwidth]{images/render_health.png}
+  \caption{Live Render backend status page (\texttt{GET /}): confirms Express API
+           availability and MongoDB Atlas connectivity, linking to \texttt{/api/health}.}
+  \label{fig:health}
+\end{figure}
+
+\clearpage
+\section{Back-End Representation (Database Used)}
+
+\noindent
+The backend is a Node.js and Express REST API connected to a MongoDB Atlas M0 cluster
+(\texttt{Cluster0}, AWS Mumbai \texttt{ap-south-1}, MongoDB 8.0.39 free tier), using the
+\texttt{TR103} database in production (and \texttt{student\_planner} as the local default).
+All data operations use Mongoose ODM for schema enforcement and query construction. The API
+is hosted on Render's Free Web Service tier at \url{https://study-planner-gal1.onrender.com}.
+
+\subsection{MongoDB Atlas Overview}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.92\textwidth]{images/mongo_overview.png}
+  \caption{MongoDB Atlas \texttt{Cluster0} overview showing active three-node replica
+           set status, storage utilisation, operations, and active connections.}
+  \label{fig:mongo-overview}
+\end{figure}
+
+\clearpage
+
+\subsection{MongoDB Atlas Users}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.95\textwidth]{images/mongo_user_dataset.png}
+  \caption{MongoDB Atlas Data Explorer (\texttt{TR103.users} collection) showing user
+           documents with \texttt{ObjectId} keys, bcrypt-hashed passwords (or
+           \texttt{null} when unverified), and \texttt{isVerified} status.}
+  \label{fig:atlas-users}
+\end{figure}
+
+\subsection{MongoDB Atlas Tasks}
+\begin{figure}[htbp]
+  \centering
+  \ProjectFigure[0.98\textwidth]{images/mongo_tasks_dataset.png}
+  \caption{MongoDB Atlas Data Explorer (\texttt{TR103.tasks} collection) showing task
+           documents bound to their owner via \texttt{user} \texttt{ObjectId}
+           references, along with title, description, and category.}
+  \label{fig:atlas-tasks}
+\end{figure}
+
+\noindent
+The \textit{users} collection stores one document per registered account. Sensitive fields
+are excluded from API responses via Mongoose \texttt{.select("-password")} and
+destructuring. The \textit{tasks} collection stores one document per task; every task
+document holds a \texttt{user} ObjectId that ties it to its owner, and all task queries
+include \texttt{\{ user: req.user.\_id \}} to enforce strict per-user data isolation.
+
+\clearpage
+\noindent
+\textbf{Key results against stated objectives:}
+
+\begin{itemize}
+  \item All thirteen functional requirements were verified as met in live production.
+  \item Backend startup time on Render was reduced from more than 120~seconds (blocking
+        SMTP check) to under two seconds (non-blocking background task).
+  \item The four-tier email pipeline successfully delivered verification and reset emails
+        to the registered test address via the Resend HTTPS API.
+  \item On-screen fallback links for evaluator testing eliminated all email-dependency
+        blockers during multi-user demonstration.
+  \item All React Router routes resolve correctly on hard refresh due to the
+        \texttt{netlify.toml} \texttt{[[redirects]]} catch-all rule.
+\end{itemize}
+
+\noindent
+\textbf{Limitations:}
+
+\begin{itemize}
+  \item Render Free Tier instances spin down after fifteen minutes of inactivity, causing
+        a cold-start delay of up to thirty seconds on the first request after a dormant
+        period.
+  \item Resend Free Tier without a custom verified domain restricts outbound delivery to
+        the account owner's address only; arbitrary test addresses require the on-screen
+        fallback.
+  \item The application does not currently implement rate limiting on authentication
+        endpoints.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+% CHAPTER 6 - CONCLUSION AND FUTURE SCOPE
+% ---------------------------------------------------------------------------
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+
+\noindent
+This report has documented the design, development, and cloud deployment of
+\textbf{StudyFlow}, a full-stack MERN web application for student academic task management,
+undertaken as the capstone project of the four-week TR103 Summer Training at VproTech
+Digital, Mohali.\\
+\noindent
+Over the course of twenty working days, the training progressed from web technology
+fundamentals (HTML5, CSS3, modern JavaScript) through the full MERN development stack,
+culminating in a production-deployed application with verified user flows, cloud database
+integration, and a resilient transactional email pipeline. All six primary objectives
+stated in Chapter~1 were achieved.
+
+\begin{enumerate}
+  \item Hands-on proficiency in the MERN stack was developed through systematic daily
+        increments and working production deployment.
+  \item A secure multi-user REST API with JWT authentication, bcrypt hashing, and
+        email-verified onboarding was designed and implemented.
+  \item A responsive React SPA with protected routing and real-time filtering was built
+        and connected to the backend.
+  \item The application was deployed on MongoDB Atlas, Render, and Netlify with verified
+        connectivity and health checks.
+  \item A four-tier HTTPS email pipeline capable of operating within Render's SMTP
+        restrictions was engineered.
+  \item The project was documented with full alignment to UN SDGs (SDG~3, SDG~4, SDG~8,
+        SDG~9) and NBA Programme Outcomes (PO1--PO11) and Programme Specific Outcomes
+        (PSO1--PSO2).
+\end{enumerate}
+
+\noindent
+The training demonstrated that production-grade full-stack web applications can be designed,
+built, and deployed within a four-week period on a zero-cost infrastructure stack, provided
+that architectural decisions are made early, testing is continuous, and cloud environment
+constraints are diagnosed and resolved systematically.
+
+\section{Future Scope}
+
+\noindent
+The following extensions and improvements are identified for future development of StudyFlow.
+
+\begin{enumerate}
+  \item \textbf{Custom verified sender domain for Resend:} Registering a custom domain
+        and verifying it with Resend would remove the sandbox restriction and enable
+        transactional email delivery to arbitrary addresses without the on-screen fallback.
+
+  \item \textbf{Upgraded cloud hosting:} Moving from Render's Free Tier to a paid plan
+        would eliminate the fifteen-minute inactivity spin-down and provide consistently
+        fast cold-start latency.
+
+  \item \textbf{Push notifications and browser reminders:} Integration of the Web Push
+        API or a third-party push service would allow StudyFlow to deliver deadline
+        reminders directly to the browser even when the application tab is not open.
+
+  \item \textbf{Collaborative task boards:} Extending the data model to support shared
+        workspaces would enable group project tracking and task assignment between team
+        members.
+
+  \item \textbf{Calendar view:} A calendar grid view of tasks by deadline date would
+        complement the current list view and provide a visual study schedule.
+
+  \item \textbf{Rate limiting:} Applying request rate limiting to authentication endpoints
+        would protect against credential-stuffing attacks.
+
+  \item \textbf{Automated testing:} Writing unit tests for controllers and models, and
+        end-to-end tests for critical user journeys, would formalise the current manual
+        testing process and prevent regression during future development.
+
+  \item \textbf{Progressive Web App (PWA):} Adding a service worker and web app manifest
+        would enable StudyFlow to be installed on mobile home screens and to function
+        offline for task viewing.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+% REFERENCES / BIBLIOGRAPHY
+% ---------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{References / Bibliography}
+\begin{thebibliography}{99}
+
+\bibitem{vprotech-about}
+VProTech Digital, ``About Us.'' [Online].
+Available: \url{https://vprotechdigital.com/about}.
+
+\bibitem{nodejs-docs}
+OpenJS Foundation, \textit{Node.js Documentation} [Online].
+Available: \url{https://nodejs.org/en/docs/}.
+
+\bibitem{mongodb-docs}
+MongoDB, Inc., \textit{MongoDB Manual} [Online].
+Available: \url{https://www.mongodb.com/docs/manual/}.
+
+\bibitem{mongoose-docs}
+Mongoose contributors, \textit{Mongoose v8 Documentation} [Online].
+Available: \url{https://mongoosejs.com/docs/}.
+
+\bibitem{express-docs}
+OpenJS Foundation, \textit{Express.js -- Fast, Unopinionated, Minimalist Web
+Framework for Node.js} [Online].
+Available: \url{https://expressjs.com/}.
+
+\bibitem{react-docs}
+Meta Open Source, \textit{React -- The Library for Web and Native User Interfaces}
+[Online].
+Available: \url{https://react.dev/}.
+
+\bibitem{vite-docs}
+Evan You and Vite contributors, \textit{Vite -- Next Generation Frontend Tooling}
+[Online].
+Available: \url{https://vitejs.dev/}.
+
+\bibitem{jwt-rfc}
+M. Jones, J. Bradley, and N. Sakimura, ``JSON Web Token (JWT),''
+\textit{IETF RFC 7519}, May 2015.
+Available: \url{https://datatracker.ietf.org/doc/html/rfc7519}.
+
+\bibitem{resend-docs}
+Resend, \textit{Resend API Documentation} [Online].
+Available: \url{https://resend.com/docs}.
+
+\bibitem{render-docs}
+Render, \textit{Render Documentation} [Online].
+Available: \url{https://docs.render.com/}.
+
+\bibitem{netlify-docs}
+Netlify, \textit{Netlify Documentation} [Online].
+Available: \url{https://docs.netlify.com/}.
+
+\end{thebibliography}
+
+% ---------------------------------------------------------------------------
+% APPENDIX
+% ---------------------------------------------------------------------------
+\appendix
+\chapter{Appendix: Selected Source Code}
+
+\section*{Backend Entry Point (\texttt{server.js}) --- Abbreviated}
+\begin{lstlisting}[caption={server.js: Express setup, route mounting, and non-blocking startup.}]
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import { connectDB } from "./config/db.js";
+import taskRoutes from "./routes/taskRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { verifyMailer } from "./utils/emailService.js";
+
+const app = express();
+app.use(cors({ ... }));
+app.use(express.json());
+app.use("/api/auth",  authRoutes);
+app.use("/api/tasks", taskRoutes);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+await connectDB();
+app.listen(PORT, () => console.log(`API running at http://localhost:${PORT}`));
+// Non-blocking: does not delay app.listen
+verifyMailer().catch((err) => console.warn("Mailer background check:", err.message));
+\end{lstlisting}
+
+\section*{User Model (\texttt{models/User.js})}
+\begin{lstlisting}[caption={User.js: schema fields, bcrypt pre-save hook, and helper methods.}]
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
+
+const userSchema = new mongoose.Schema({
+  name:     { type: String, required: true, trim: true, maxlength: 60 },
+  email:    { type: String, required: true, unique: true, lowercase: true,
+              match: [/^\S+@\S+\.\S+$/, "Please enter a valid email"] },
+  password: { type: String, default: null },
+  isVerified:                { type: Boolean, default: false },
+  verificationToken:         { type: String, default: null },
+  verificationTokenExpiry:   { type: Date,   default: null },
+  resetPasswordToken:        { type: String, default: null },
+  resetPasswordTokenExpiry:  { type: Date,   default: null },
+  deleteAccountToken:        { type: String, default: null },
+  deleteAccountTokenExpiry:  { type: Date,   default: null }
+}, { timestamps: true });
+
+userSchema.pre("save", async function(next) {
+  if (!this.isModified("password") || !this.password) return next();
+  this.password = await bcrypt.hash(this.password, 12);
+  next();
+});
+
+userSchema.methods.matchPassword = async function(enteredPassword) {
+  if (!this.password) return false;
+  return await bcrypt.compare(enteredPassword, this.password);
+};
+
+userSchema.methods.generateToken = function() {
+  return crypto.randomBytes(32).toString("hex");
+};
+\end{lstlisting}
+
+\section*{Email Pipeline Tier Logic (\texttt{utils/emailService.js})}
+\begin{lstlisting}[caption={sendMailPipeline: four-tier priority delivery with fallback.}]
+async function sendMailPipeline({ to, name, subject, html }) {
+  // Tier 1: Resend HTTPS API (port 443)
+  if (process.env.RESEND_API_KEY) {
+    try {
+      return await sendViaResend(to, subject, html);
+    } catch (err) { /* fall through */ }
+  }
+
+  // Tier 2: Google Apps Script webhook (HTTPS, POST + GET fallback)
+  if (process.env.GOOGLE_SCRIPT_URL) {
+    try {
+      return await sendViaGoogleScript(to, subject, html);
+    } catch (err) { /* fall through */ }
+  }
+
+  // Tier 3: Brevo HTTPS API (port 443)
+  if (process.env.BREVO_API_KEY) {
+    try {
+      return await sendViaBrevo(to, name, subject, html);
+    } catch (err) { /* fall through */ }
+  }
+
+  // Tier 4: Nodemailer SMTP (local development only)
+  const transporter = getTransporter();
+  return await transporter.sendMail({ from: getFromAddress(), to, subject, html });
+}
+\end{lstlisting}
+
+\section*{Frontend API Client (\texttt{src/api.js})}
+\begin{lstlisting}[caption={api.js: URL normalisation, request helper, and exported API methods.}]
+let rawUrl = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+if (rawUrl && !rawUrl.endsWith("/api")) rawUrl = `${rawUrl}/api`;
+
+export const API_URL = rawUrl || (import.meta.env.PROD
+  ? "https://study-planner-gal1.onrender.com/api"
+  : "http://localhost:5000/api");
+
+async function request(path, options = {}) {
+  const token = localStorage.getItem("sp_token");
+  const response = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers
+    }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || "Request failed.");
+  return data;
+}
+\end{lstlisting}
+
+% ---------------------------------------------------------------------------
+% ANNEXURES
+% ---------------------------------------------------------------------------
+\clearpage
+\chapter*{ANNEXURE I --- Academic Alignment Matrix}
+\addcontentsline{toc}{chapter}{Annexure I}
+
+\section*{UN Sustainable Development Goals}
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|l|X|}
+  \hline
+  \textbf{SDG} & \textbf{Goal} & \textbf{StudyFlow Implementation Justification} \\ \hline
+  SDG~4 & Quality Education    & Enables structured academic task scheduling, improving
+                                 learning retention and reducing academic attrition. \\ \hline
+  SDG~3 & Good Health \& Well-Being & Reduces student anxiety from missed deadlines through
+                                 systematic task decomposition and visual progress tracking. \\ \hline
+  SDG~9 & Industry, Innovation \& Infrastructure & Built on modern cloud-native
+                                 infrastructure (MongoDB Atlas, Render, Netlify, Resend)
+                                 reflecting industry-standard engineering practices. \\ \hline
+  SDG~8 & Decent Work \& Economic Growth & Cultivates workplace competencies including
+                                 self-regulation, task tracking, and priority management. \\ \hline
+\end{tabularx}}
+
+\section*{NBA Programme Outcomes (PO1--PO11)}
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|X|}
+  \hline
+  \textbf{PO} & \textbf{StudyFlow Evidence} \\ \hline
+  PO1: Engineering Knowledge    & MERN architecture, RESTful API design, NoSQL schema
+                                  design, JWT, bcrypt. \\ \hline
+  PO2: Problem Analysis         & Diagnosed Render SMTP block, Resend sandbox limits,
+                                  nested Git repo issues, Netlify exit code~2. \\ \hline
+  PO3: Design / Dev of Solutions & Three-step email-activated registration, SPA dashboard
+                                  with CRUD, cascade account deletion. \\ \hline
+  PO4: Investigation of Problems & Structured debugging of SPA 404s, Netlify secret scanner,
+                                  multi-tier email fallback pipeline. \\ \hline
+  PO5: Modern Tool Usage         & React~18, Vite~6, MongoDB Atlas, Git, Netlify CDN,
+                                  Render, Resend HTTPS API. \\ \hline
+  PO6: Engineer and the World    & Evaluated socio-educational impact on student wellness
+                                  and digital accessibility. \\ \hline
+  PO7: Ethics                    & Bcrypt hashing, zero plaintext credentials in Git,
+                                  cascade deletion as GDPR-style right to erasure. \\ \hline
+  PO8: Teamwork                  & Git branch management (\texttt{main}/\texttt{development}),
+                                  modular frontend/backend separation. \\ \hline
+  PO9: Communication             & UX error banners, confirmation dialogs, API runbooks,
+                                  handover documentation. \\ \hline
+  PO10: Project Management       & Zero-cost production stack across four free-tier services;
+                                  delivered within four-week schedule. \\ \hline
+  PO11: Life-Long Learning       & Independently learned Resend API, cloud deployment
+                                  patterns, and modern React paradigms. \\ \hline
+\end{tabularx}}
+
+\section*{Programme Specific Outcomes (PSO1--PSO2)}
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|X|}
+  \hline
+  \textbf{PSO} & \textbf{StudyFlow Evidence} \\ \hline
+  PSO1: Practical CS Software Development & Production-grade full-stack MERN application
+        with persistent cloud storage and secure API contracts. \\ \hline
+  PSO2: Emerging Trends \& Contemporary Tech & React~18, Vite~6, cloud NoSQL,
+        serverless HTTPS API communication, and CDN-based static hosting. \\ \hline
+\end{tabularx}}
+
+\clearpage
+\chapter*{ANNEXURE II --- Repository Structure}
+\addcontentsline{toc}{chapter}{Annexure II}
+
+\noindent
+The TR103 training repository is hosted at \url{https://github.com/ay-mehta/TR103}. The
+relevant directory structure for the StudyFlow capstone project is as follows.
+
+\begin{lstlisting}
+TR103/
++-- DAILY_DIARY.md
++-- project/
+|   +-- student-task-study-planner/
+|       +-- student-task-study-planner/
+|           +-- backend/
+|           |   +-- server.js
+|           |   +-- config/db.js
+|           |   +-- controllers/authController.js
+|           |   +-- controllers/taskController.js
+|           |   +-- middleware/authMiddleware.js
+|           |   +-- middleware/errorHandler.js
+|           |   +-- models/User.js
+|           |   +-- models/Task.js
+|           |   +-- routes/authRoutes.js
+|           |   +-- routes/taskRoutes.js
+|           |   +-- utils/emailService.js
+|           +-- frontend/
+|               +-- netlify.toml
+|               +-- vite.config.js
+|               +-- src/api.js
+|               +-- src/App.jsx
+|               +-- src/styles.css
+|               +-- src/context/AuthContext.jsx
+|               +-- src/components/TaskCard.jsx
+|               +-- src/components/TaskForm.jsx
+|               +-- src/pages/Login.jsx
+|               +-- src/pages/Signup.jsx
+|               +-- src/pages/VerifyEmail.jsx
+|               +-- src/pages/ForgotPassword.jsx
+|               +-- src/pages/ResetPassword.jsx
+|               +-- src/pages/Profile.jsx
+|               +-- src/pages/DeleteAccount.jsx
++-- reportfile/
+|   +-- GNDEC_Training_Report_Skeleton.tex
+|   +-- gndeclogo.png
+|   +-- images/
++-- weeks/
+    +-- week1/ ... week4/  (daily activity logs)
+\end{lstlisting}
+
+\clearpage
+\chapter*{ANNEXURE III --- Production Deployment Verification}
+\addcontentsline{toc}{chapter}{Annexure III}
+
+\noindent
+The following endpoints and flows were verified live in production on the final day of the
+training programme (Week~4, Day~5).
+
+{\singlespacing\fontsize{10}{12}\selectfont
+\begin{tabularx}{\textwidth}{|l|X|l|}
+  \hline
+  \textbf{Check} & \textbf{Endpoint / Flow} & \textbf{Result} \\ \hline
+  API Health    & \texttt{GET /api/health} & \texttt{\{"status":"ok","database":"connected"\}} \\ \hline
+  Email Delivery & \texttt{GET /api/debug-mail?to=mehtaayush141106@gmail.com} & HTTP~200; email received \\ \hline
+  Signup        & Email-first form + verification link + password setup & Account activated \\ \hline
+  Login         & Email + password & JWT issued; dashboard loaded \\ \hline
+  Task CRUD     & Create / Edit / Toggle / Delete across all categories & All operations confirmed \\ \hline
+  Filtering     & Status tabs + category buttons + keyword search & Correct subsets returned \\ \hline
+  Password Reset & \texttt{/forgot-password} $\rightarrow$ email link $\rightarrow$ \texttt{/reset-password} & Password changed \\ \hline
+  Profile       & \texttt{/profile}: name update + password change & Changes persisted \\ \hline
+  Account Delete & \texttt{/delete-account}: credential verification + cascade & User and all tasks removed \\ \hline
+  SPA Routing   & Hard refresh on \texttt{/profile} and \texttt{/verify-email} & Pages load correctly \\ \hline
+\end{tabularx}}
+
+\end{document}
